@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>จดหมายให้ไข่มุก</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2090%27%3E%3Cpath%20fill%3D%27%23ff1f45%27%20d%3D%27M50%2088C20%2066%204%2048%204%2028C4%2013%2015%203%2028%203c10%200%2018%206%2022%2014C54%209%2062%203%2072%203c13%200%2024%2010%2024%2025c0%2020-16%2038-46%2060Z%27/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* layout: one centered envelope; opening it swaps in the letter sheet */
+:root{--sky:#ffe4ee;--env:#ffffff;--env-dark:#f8f6f8;--flap:#f1eef2;--paper:#fffdfe;--ink:#5b3f66;--seal:#ff1f45;--mint:#bfead9;--butter:#ffe9a8;--font:'Mali','Noto Sans Thai',sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{isolation:isolate;background:radial-gradient(circle at 15% 15%,var(--butter),transparent 35%),radial-gradient(circle at 85% 85%,var(--mint),transparent 40%),var(--sky);color:var(--ink);font-family:var(--font);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 16px}
+main{width:100%;max-width:520px;text-align:center}
+h1{font-size:1.5rem;font-weight:600;margin-bottom:28px}
+button{font-family:var(--font);cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.env{position:relative;display:block;width:100%;max-width:380px;aspect-ratio:3/2;margin:0 auto;border:0;background:var(--env);border-radius:22px;overflow:hidden;box-shadow:0 12px 28px #9b6fb033;animation:bob 3s ease-in-out infinite}
+.env::before,.env::after{content:"";position:absolute;inset:0}
+.env::before{background:var(--env-dark);clip-path:polygon(0 100%,50% 45%,100% 100%)}
+.env::after{background:var(--flap);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .5s}
+.env.open::after{transform:scaleY(0)}
+.seal{position:absolute;z-index:2;left:50%;top:58%;width:88px;translate:-50% -50%;fill:var(--seal);transition:opacity .3s}
+.stamp{position:absolute;z-index:1;top:10px;right:12px;padding:6px 8px;border:3px dotted #f27ba5;background:var(--paper);color:var(--seal);font-size:1.3rem;rotate:8deg}
+.env.open .stamp{opacity:0}
+.wrap{position:relative;max-width:380px;margin:0 auto}
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.bg span{position:absolute;top:-40px;color:#ff9dbb;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{translate:30px calc(100vh + 80px);rotate:360deg}}
+.env.open .seal{opacity:0}
+.hint{margin-top:20px;opacity:.85}
+.letter{background:var(--paper);color:var(--ink);text-align:left;border-radius:24px;border:3px dashed #f7b6cd;padding:32px 24px;line-height:2rem;animation:up .7s ease both}
+.letter p{white-space:pre-wrap;overflow-wrap:anywhere}
+.to{font-weight:600;margin-bottom:16px}
+.from{text-align:right;margin-top:24px}
+.close{margin-top:20px;background:none;border:0;background:var(--env);color:var(--ink);padding:8px 20px;border-radius:99px;font-size:1rem}
+@keyframes bob{50%{translate:0 -8px}}
+.heart{position:fixed;bottom:-40px;color:var(--seal);pointer-events:none;animation:float 3s ease-in forwards}
+@keyframes float{to{translate:0 -110vh;rotate:25deg;opacity:0}}
+.popup{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:24px;background:#5b3f6655}
+.card{width:100%;max-width:300px;background:var(--paper);border-radius:28px;padding:28px 20px;text-align:center;animation:pop .4s cubic-bezier(.3,1.6,.5,1) both}
+.card h2{font-size:1.25rem;margin:0 0 4px}
+.read{margin-top:18px;border:0;border-radius:99px;padding:10px 28px;background:var(--seal);color:#fff;font-size:1.05rem;font-weight:600}
+@keyframes pop{from{opacity:0;scale:.6}}
+.letter{max-height:70vh;max-height:70dvh;overflow-y:auto}
+@media (max-width:480px){h1{font-size:1.2rem}.letter{font-size:.875rem;line-height:1.6rem;padding:20px 18px;max-width:330px;margin:0 auto}.to{margin-bottom:10px}.from{margin-top:16px}}
+[hidden]{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bg{display:none}}
+</style>
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true"></div>
+<main>
+  <section id="cover">
+    <h1>มีจดหมายให้น้องไข่มุกอันนึง ♡</h1>
+    <div class="wrap">
+    <button class="env" id="env" aria-label="เปิดจดหมาย"><span class="stamp" aria-hidden="true">♥</span><svg class="seal" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 88C20 66 4 48 4 28C4 13 15 3 28 3c10 0 18 6 22 14C54 9 62 3 72 3c13 0 24 10 24 25c0 20-16 38-46 60Z"/></svg></button></div>
+    <p class="hint">แตะที่ซองเพื่อเปิดอ่าน</p>
+  </section>
+  <section id="sheet" hidden>
+    <article class="letter">
+      <p class="to" id="to"></p>
+      <p id="body"></p>
+      <p class="from" id="from"></p>
+    </article>
+    <button class="close" id="close">เก็บจดหมายใส่ซอง</button>
+  </section>
+</main>
+<div class="popup" id="popup" role="dialog" aria-modal="true" aria-labelledby="poptitle" hidden>
+  <div class="card">
+    <h2 id="poptitle">เขียนไม่เก่ง!</h2>
+    <p>เขียนไม่เก่ง อาจจะแปลกๆไปนิดนึง แต่ว่าอยากให้ได้อ่านคับ</p>
+    <button class="read" id="read">พร้อมแล้ว อ่านเลย</button>
+  </div>
+</div>
+<script>
+// ===== แก้ข้อความตรงนี้ =====
+const LETTER = {
+  to: "ถึง ไข่มุก",
+  body: `คิดถึงมั้ย ขอบคุณที่ยังทักมาอยู่เรื่อยๆ แล้วก็ขอโทษนะ ที่ปล่อยให้รอแล้วก็ไม่บอกอะไรเลย ขอโทษที่ไม่ค่อยมีเวลาให้ ขอโทษที่ชอบหายไปไม่บอก แต่ว่าขอบคุณนะที่ยังอุส่ารอ แปลกใจเหมือนกัน พี่ใจร้ายใส่เราขนาดนี้ แต่เรายังไม่โกรธไม่เกลียดพี่เลยหรอ ไข่มุกอะน่ารักมาก ตั้งใจเรียนด้วย ขอให้เป็นเด็กดีแบบนี้ไปเรื่อยๆนะ แล้วก็ขอให้เรื่องเรียนเป็นไปอย่างที่หวังด้วยคับ แล้วก็ๆอยากให้เราไปเจอคนที่ดีกว่าจริงๆ ไม่รู้ว่าตอนนี้เรารู้สึกยังไงเพราะไม่ค่อยได้คุยกัน แต่ต่อจากนี้ก็ขอให้ใช้ชีวิตให้มีความสุขคับ ตอนคุยกันสนุกมาก ถึงจะมีงอนกันบ้าง แต่พี่ชอบนะที่ได้คุยกับเราTT แต่ก็นั่นแหละ ไข่มุกสมควรได้รับความรักดีๆมากกว่านี้ หลังจากนี้ ขอให้กินข้าวให้อร่อย นอนหลับไม่ฝัน อยากให้จากกันด้วยดีน่ะ ขอโทดที่ทำให้เสียเวลาตั้งเยอะ พี่รักเรานะคับ <3`,
+  from: "จาก ข้าวก้อง"
+};
+// ============================
+const $ = id => document.getElementById(id);
+for (const k of ["to","body","from"]) $(k).textContent = LETTER[k];
+for (let i = 0; i < 14; i++) {
+  const d = document.createElement("span");
+  const t = 9 + Math.random() * 7;
+  d.textContent = ["♥","✿"][i % 2];
+  d.style.cssText = `left:${Math.random() * 96}%;font-size:${10 + Math.random() * 8}px;animation-duration:${t}s;animation-delay:-${Math.random() * t}s`;
+  $("bg").append(d);
+}
+$("env").onclick = () => {
+  $("env").classList.add("open");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) for (let i = 0; i < 18; i++) {
+    const h = document.createElement("span");
+    h.className = "heart"; h.textContent = "♥"; h.setAttribute("aria-hidden", "true");
+    h.style.left = Math.random() * 95 + "%";
+    h.style.fontSize = 14 + Math.random() * 22 + "px";
+    h.style.animationDelay = Math.random() + "s";
+    document.body.append(h);
+    setTimeout(() => h.remove(), 4500);
+  }
+  setTimeout(() => { $("popup").hidden = false; $("read").focus(); }, 600);
+};
+$("read").onclick = () => {
+  $("popup").hidden = true; $("cover").hidden = true; $("sheet").hidden = false;
+};
+$("close").onclick = () => {
+  $("env").classList.remove("open");
+  $("sheet").hidden = true; $("cover").hidden = false;
+};
+</script>
+</body>
+</html>
